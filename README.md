@@ -95,7 +95,7 @@ Needs macOS 26 or later and the Xcode Command Line Tools (`xcode-select --instal
 full Xcode is not required. The free on-device AI teacher needs a Mac with Apple Intelligence.
 
 ```bash
-git clone https://github.com/<you>/tingli.git
+git clone https://github.com/NathanaelDousa/tingli.git
 cd tingli
 scripts/setup_signing.sh   # once: a local signing certificate, so macOS remembers permissions
 ```
