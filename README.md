@@ -89,6 +89,16 @@ are signed with a local certificate so that answer sticks across rebuilds: run
 `scripts/setup_signing.sh` once on a new Mac (it keeps everything in `signing/`,
 which is git-ignored, and never touches your login keychain).
 
+## Install
+
+Download `Tingli-<version>.dmg` from the [Releases](https://github.com/NathanaelDousa/tingli/releases)
+page, open it and drag **Tingli** onto **Applications**. It needs macOS 26 or later on an
+Apple silicon Mac.
+
+Tingli isn't notarized by Apple yet, so the first launch is blocked. Open it once, then go to
+**System Settings → Privacy & Security**, scroll down and click **Open Anyway**. After that it
+opens normally.
+
 ## Build and run
 
 Needs macOS 26 or later and the Xcode Command Line Tools (`xcode-select --install`);
@@ -104,6 +114,9 @@ scripts/setup_signing.sh   # once: a local signing certificate, so macOS remembe
 ./build.sh
 open build/Tingli.app
 ```
+
+To package an installer, `scripts/make_dmg.sh` builds the app and writes
+`build/Tingli-<version>.dmg` (the version comes from `Resources/Info.plist`).
 
 For development, preload a video and subtitles:
 
