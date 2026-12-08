@@ -69,7 +69,11 @@ YouTube and Bilibili videos play in their official embedded players and are neve
 
 ## AI Teacher
 
-<img src="docs/assets/styles.jpg" align="right" width="320" alt="The eleven built-in teacher styles">
+<p align="center">
+  <img src="docs/assets/teacher.jpg" alt="The AI teacher breaking down a subtitle line word by word, with grammar patterns and example sentences">
+</p>
+
+Press **Why?** under any subtitle and the teacher breaks the line down: each word with pinyin, the grammar patterns, example sentences and a tip to try yourself. Then keep the conversation going, ask for a quiz on your saved words, or have it check your own sentences.
 
 Pick who answers in Settings (⌘,) → Teacher:
 
@@ -83,6 +87,8 @@ macOS may ask once for permission to read a key from the Keychain: choose **Alwa
 Logging in with a consumer subscription (Claude Pro, ChatGPT Plus…) isn't supported: those accounts don't allow third-party apps, and reusing their sessions can get an account banned.
 
 ### Teacher styles
+
+<img src="docs/assets/styles.jpg" align="right" width="320" alt="The eleven built-in teacher styles">
 
 A style is a personality for the teacher: eleven are built in (from a patient beginner coach to pronunciation, characters, culture, travel and business Chinese), and you can make your own (Settings → Styles). Styles are small JSON files with the `.teacher` extension, so you can share them; double-clicking one (or Study → Install Teacher Style…) shows its full instructions before installing.
 
