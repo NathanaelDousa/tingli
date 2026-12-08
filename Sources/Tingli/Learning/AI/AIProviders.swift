@@ -144,6 +144,8 @@ struct AIRequest {
 
 enum AIError: LocalizedError {
     case noKey(AIProviderKind)
+    /// A key is saved, but macOS didn't let the app read it (Deny, or the prompt was dismissed).
+    case keyBlocked(AIProviderKind)
     case http(AIProviderKind, Int, String)
     case refused(AIProviderKind)
     case empty(AIProviderKind)
@@ -152,6 +154,8 @@ enum AIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noKey(let p): return "Add your \(p.name) API key in Settings (⌘,) › Teacher."
+        case .keyBlocked(let p):
+            return "Your \(p.name) key is saved, but macOS didn't let Tingli read it. Open Settings (⌘,) › Permissions, click Allow access now and choose Always Allow. If you just updated Tingli while it was open, quit and reopen it first."
         case .http(let p, let code, let message):
             if code == 401 || code == 403 { return "\(p.name) didn't accept the API key (\(code)). Check it in Settings › Teacher." }
             if code == 429 { return "\(p.name) says you've hit a rate or spending limit (429). \(message)" }
@@ -332,7 +336,9 @@ enum AIClient {
     // MARK: HTTP
 
     private static func key(_ provider: AIProviderKind) throws -> String {
-        guard let key = AIKeyStore.key(for: provider), !key.isEmpty else { throw AIError.noKey(provider) }
+        guard let key = AIKeyStore.key(for: provider), !key.isEmpty else {
+            throw AIKeyStore.hasKey(provider) ? AIError.keyBlocked(provider) : AIError.noKey(provider)
+        }
         return key
     }
 

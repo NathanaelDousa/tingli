@@ -697,7 +697,7 @@ private struct PermissionsSettings: View {
                         let missing = savedKeys.filter { !unlocked.contains($0) }
                         keyStatus.value = savedKeys.isEmpty ? "No API keys saved yet."
                             : missing.isEmpty ? "✓ The app can read your \(names(unlocked)) key\(unlocked.count == 1 ? "" : "s")."
-                            : "Couldn't read the \(names(missing)) key. If you chose Deny, try again and choose Always Allow."
+                            : "Couldn't read the \(names(missing)) key. If you chose Deny, try again and choose Always Allow. If you just updated Tingli while it was open, quit and reopen it first."
                     }
                     .disabled(savedKeys.isEmpty)
                     Button("Open Keychain Access") { openApp("com.apple.keychainaccess") }
